@@ -2,7 +2,7 @@
 
 > Esta rama es el mismo curso —los cursos de Unity 5—, preparada para abrirse con **Unity 6**. La rama
 > principal sigue exactamente como en el vídeo.
-> Revisado contra el código fuente de Unity 6 y **comprobado abriendo los proyectos en el editor de Unity 6** (octubre de 2026). Si algo no abre o no compila, cuéntalo en la comunidad del curso.
+> Revisado contra el código fuente de Unity 6 (octubre de 2026). **Comprobado en el editor, con Unity 6000.3.22f1 (diciembre de 2026), solo `Intro C#/U1 - Chuche`**: abre, compila y se juega. Los demás proyectos no se han comprobado en el editor. Si algo no abre o no compila, cuéntalo en la comunidad del curso.
 
 ## Cómo usarla
 
@@ -21,6 +21,17 @@
 La rama principal guarda en git la caché de Unity (`Library/`, `Logs/`, `obj/`…): **17448 de los 21696 ficheros**. Unity la regenera al abrir el proyecto y con Unity 6 se reconstruye
 entera, así que solo hacía la descarga enorme. En esta rama no está, y el `.gitignore` evita que vuelva.
 **No cambia nada de lo que ves en el vídeo:** escenas, scripts, modelos, materiales y ajustes siguen ahí.
+
+### `Intro C#/U1 - Chuche`: la lista de paquetes, con la UI
+
+El proyecto es de Unity 5 y no traía `Packages/manifest.json`. Al abrirlo, Unity 6 crea uno sin el paquete de la UI
+(`com.unity.ugui`), y los dos scripts de la interfaz, `ViewInGame.cs` y `ViewGameOver.cs`, no compilan:
+
+`error CS0234: The type or namespace name 'UI' does not exist in the namespace 'UnityEngine' (are you missing an assembly reference?)`
+
+Ahora la carpeta trae su `Packages/manifest.json`, que es el que genera Unity 6000.3.22f1 más `"com.unity.ugui": "2.0.0"`.
+Con él, el proyecto compila: el API Updater cambia `.velocity` por `.linearVelocity` en `PlayerController.cs` y
+`MainScene` abre sin avisos. Al darle a Play, el botón Play empieza la partida, Chuche corre, recoge monedas y muere al caer.
 
 ### Scripts de utilidad que no compilan en Unity 6 y nadie usaba
 
